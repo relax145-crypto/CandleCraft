@@ -81,7 +81,7 @@ formule validée ; aucune synchronisation automatique des matières premières n
 
 Sur une instance Odoo 18 avec PostgreSQL :
 ```bash
-odoo -d CandleCraft_Test --addons-path=/chemin/addons_odoo,/chemin/CandleCraft/addons -i candlecraft_olfactory --without-demo=all --test-enable --stop-after-init
+odoo -d CandleCraft_Test --addons-path=/chemin/addons_odoo,/chemin/CandleCraft/addons -i candlecraft_olfactory --without-demo=all --test-tags /candlecraft_olfactory --stop-after-init
 ```
 Pour vérifier aussi les données de démonstration, créer une autre base et omettre `--without-demo=all`.
 Les tests Odoo vérifient calcul, transitions, droits, verrouillage, seuil et valeurs invalides.

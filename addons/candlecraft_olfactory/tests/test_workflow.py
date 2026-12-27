@@ -71,3 +71,25 @@ class TestCandleCraft(TransactionCase):
         pending = self._measure(done=False)
         self.assertEqual(pending.state, 'draft')
         self.assertFalse(self.formula.eligible)
+
+    def test_production_integration_and_report(self):
+        self.formula.action_start()
+        self._measure()
+        self._measure(8, 7, 8)
+        self.formula.action_validate()
+        bom = self.env['mrp.bom'].create({
+            'product_tmpl_id': self.product.product_tmpl_id.id, 'product_qty': 1,
+            'type': 'normal',
+        })
+        action = self.formula.action_new_production()
+        self.assertEqual(action['res_model'], 'mrp.production')
+        self.assertEqual(action['context']['default_bom_id'], bom.id)
+        self.assertEqual(action['context']['default_candle_formulation_id'], self.formula.id)
+        production = self.env['mrp.production'].create({
+            'product_id': self.product.id, 'product_qty': 1, 'product_uom_id': self.product.uom_id.id,
+            'bom_id': bom.id, 'candle_formulation_id': self.formula.id,
+        })
+        self.assertEqual(production.candle_formulation_id, self.formula)
+        html, _ = self.env['ir.actions.report']._render_qweb_html(
+            'candlecraft_olfactory.action_report_formulation', [self.formula.id])
+        self.assertIn(b'Vanille A', html)

@@ -1,4 +1,12 @@
 <odoo noupdate="1">
+    <record id="partner_customer" model="res.partner">
+        <field name="name">CC | Boutique Maison &amp; Lumière</field><field name="is_company" eval="True"/>
+        <field name="city">Casablanca</field>
+    </record>
+    <record id="partner_supplier" model="res.partner">
+        <field name="name">CC | Fournitures Cire Atlas</field><field name="is_company" eval="True"/>
+        <field name="city">Khouribga</field>
+    </record>
     <record id="product_vanille_template" model="product.template">
         <field name="name">CC | Bougie Vanille &amp; Ambre 200g</field><field name="type">consu</field>
         <field name="default_code">CC-VAN-200</field><field name="list_price">89</field><field name="standard_price">32</field>
