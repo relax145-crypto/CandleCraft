@@ -1,0 +1,27 @@
+<odoo>
+    <record id="module_category_candlecraft" model="ir.module.category">
+        <field name="name">CandleCraft</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="group_candle_user" model="res.groups">
+        <field name="name">Technicien laboratoire</field>
+        <field name="category_id" ref="module_category_candlecraft"/>
+        <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+    <record id="group_candle_manager" model="res.groups">
+        <field name="name">Responsable qualité</field>
+        <field name="category_id" ref="module_category_candlecraft"/>
+        <field name="implied_ids" eval="[(4, ref('group_candle_user')), (4, ref('mrp.group_mrp_user'))]"/>
+        <field name="users" eval="[(4, ref('base.user_admin'))]"/>
+    </record>
+    <record id="rule_formulation_company" model="ir.rule">
+        <field name="name">Formulations des sociétés autorisées</field>
+        <field name="model_id" ref="model_candle_formulation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_trial_company" model="ir.rule">
+        <field name="name">Essais des sociétés autorisées</field>
+        <field name="model_id" ref="model_candle_trial"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

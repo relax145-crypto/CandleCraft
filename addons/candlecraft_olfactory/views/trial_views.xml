@@ -1,0 +1,69 @@
+<odoo>
+    <record id="trial_list" model="ir.ui.view">
+        <field name="name">candle.trial.list</field><field name="model">candle.trial</field>
+        <field name="arch" type="xml"><list decoration-success="state == 'done' and score &gt;= 75" decoration-danger="state == 'done' and score &lt; 60">
+            <field name="name"/><field name="formulation_id"/><field name="date"/><field name="fragrance_pct"/>
+            <field name="room_volume"/><field name="ventilation"/><field name="duration"/><field name="score" avg="Score moyen"/>
+            <field name="state" widget="badge"/>
+        </list></field>
+    </record>
+    <record id="trial_form" model="ir.ui.view">
+        <field name="name">candle.trial.form</field><field name="model">candle.trial</field>
+        <field name="arch" type="xml"><form>
+            <header><button name="action_done" string="Terminer l’essai" type="object" class="oe_highlight" invisible="state == 'done'"/>
+                <field name="state" widget="statusbar"/></header>
+            <sheet><div class="oe_title"><h1><field name="name"/></h1></div>
+                <group><group string="Protocole">
+                    <field name="formulation_id" domain="[('state','=','testing')]" readonly="id != False" options="{'no_create': True}"/>
+                    <field name="product_id"/><field name="fragrance_pct"/>
+                    <field name="date" readonly="state == 'done'"/><field name="evaluator_id" readonly="state == 'done'"/>
+                    <field name="room_volume" readonly="state == 'done'"/>
+                    <field name="ventilation" readonly="state == 'done'"/><field name="duration" readonly="state == 'done'"/>
+                    </group><group string="Évaluation sensorielle">
+                    <field name="intensity" readonly="state == 'done'"/><field name="persistence" readonly="state == 'done'"/>
+                    <field name="uniformity" readonly="state == 'done'"/><field name="score" readonly="1"/>
+                    </group></group><group><field name="notes" readonly="state == 'done'"/></group>
+                    <div class="text-muted">Score = 4 × intensité + 3 × persistance + 3 × homogénéité. Comparez les formulations à conditions de mesure comparables.</div>
+            </sheet>
+        </form></field>
+    </record>
+    <record id="trial_search" model="ir.ui.view">
+        <field name="name">candle.trial.search</field><field name="model">candle.trial</field>
+        <field name="arch" type="xml"><search>
+            <field name="name"/><field name="formulation_id"/><field name="product_id"/><field name="evaluator_id"/>
+            <filter name="done" string="Terminés" domain="[('state','=','done')]"/>
+            <filter name="excellent" string="Score élevé (≥ 75)" domain="[('state','=','done'),('score','&gt;=',75)]"/>
+            <filter name="weak" string="Score faible (&lt; 60)" domain="[('state','=','done'),('score','&lt;',60)]"/>
+            <group expand="0" string="Regrouper par">
+                <filter name="group_formula" string="Formulation" context="{'group_by':'formulation_id'}"/>
+                <filter name="group_vent" string="Ventilation" context="{'group_by':'ventilation'}"/>
+                <filter name="group_date" string="Date" context="{'group_by':'date:month'}"/>
+            </group>
+        </search></field>
+    </record>
+    <record id="trial_calendar" model="ir.ui.view">
+        <field name="name">candle.trial.calendar</field><field name="model">candle.trial</field>
+        <field name="arch" type="xml"><calendar string="Calendrier des essais" date_start="date" color="formulation_id" quick_create="0">
+            <field name="formulation_id"/><field name="ventilation"/><field name="score"/><field name="state"/>
+        </calendar></field>
+    </record>
+    <record id="trial_graph" model="ir.ui.view">
+        <field name="name">candle.trial.graph</field><field name="model">candle.trial</field>
+        <field name="arch" type="xml"><graph string="Scores moyens de diffusion" type="bar">
+            <field name="formulation_id"/><field name="ventilation"/><field name="score" type="measure"/>
+        </graph></field>
+    </record>
+    <record id="trial_pivot" model="ir.ui.view">
+        <field name="name">candle.trial.pivot</field><field name="model">candle.trial</field>
+        <field name="arch" type="xml"><pivot string="Comparaison des résultats"><field name="formulation_id" type="row"/><field name="ventilation" type="col"/><field name="score" type="measure"/></pivot></field>
+    </record>
+    <record id="action_trials" model="ir.actions.act_window">
+        <field name="name">Essais olfactifs</field><field name="res_model">candle.trial</field>
+        <field name="view_mode">list,form,calendar</field><field name="search_view_id" ref="trial_search"/>
+    </record>
+    <record id="action_analysis" model="ir.actions.act_window">
+        <field name="name">Analyse comparative</field><field name="res_model">candle.trial</field>
+        <field name="view_mode">graph,pivot,list</field><field name="domain">[('state','=','done')]</field>
+        <field name="search_view_id" ref="trial_search"/>
+    </record>
+</odoo>

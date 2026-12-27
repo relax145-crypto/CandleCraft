@@ -1,0 +1,111 @@
+<odoo noupdate="1">
+    <record id="product_vanille_template" model="product.template">
+        <field name="name">CC | Bougie Vanille &amp; Ambre 200g</field><field name="type">consu</field>
+        <field name="default_code">CC-VAN-200</field><field name="list_price">89</field><field name="standard_price">32</field>
+    </record>
+    <record id="product_cedre_template" model="product.template">
+        <field name="name">CC | Bougie Cèdre 200g</field><field name="type">consu</field>
+        <field name="default_code">CC-CED-200</field><field name="list_price">95</field><field name="standard_price">35</field>
+    </record>
+    <record id="product_wax_template" model="product.template">
+        <field name="name">CC | Cire soja (g)</field><field name="type">consu</field>
+        <field name="default_code">CC-CIRE-G</field><field name="sale_ok" eval="False"/><field name="standard_price">0.12</field>
+    </record>
+    <record id="product_oil_template" model="product.template">
+        <field name="name">CC | Parfum Vanille Ambre (g)</field><field name="type">consu</field>
+        <field name="default_code">CC-PAR-VAN-G</field><field name="sale_ok" eval="False"/><field name="standard_price">0.6</field>
+    </record>
+
+    <record id="bom_vanille" model="mrp.bom">
+        <field name="product_tmpl_id" ref="product_vanille_template"/>
+        <field name="product_qty">1</field><field name="type">normal</field>
+    </record>
+    <record id="bom_line_wax" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_vanille"/>
+        <field name="product_id" search="[('product_tmpl_id','=',ref('product_wax_template'))]"/>
+        <field name="product_qty">184</field>
+    </record>
+    <record id="bom_line_oil" model="mrp.bom.line">
+        <field name="bom_id" ref="bom_vanille"/>
+        <field name="product_id" search="[('product_tmpl_id','=',ref('product_oil_template'))]"/>
+        <field name="product_qty">16</field>
+    </record>
+    <record id="vanille_v1" model="candle.formulation">
+        <field name="title">Vanille Ambre – V1 (8%)</field>
+        <field name="product_id" search="[('product_tmpl_id','=',ref('product_vanille_template'))]"/>
+        <field name="fragrance">Vanille Ambre</field><field name="fragrance_pct">8</field>
+        <field name="notes">Données fictives, créées uniquement pour la démonstration.</field>
+    </record>
+    <record id="vanille_v2" model="candle.formulation">
+        <field name="title">Vanille Ambre – V2 (6%)</field>
+        <field name="product_id" search="[('product_tmpl_id','=',ref('product_vanille_template'))]"/>
+        <field name="fragrance">Vanille Ambre</field><field name="fragrance_pct">6</field>
+        <field name="notes">Données fictives, créées uniquement pour la démonstration.</field>
+    </record>
+    <record id="cedre_v1" model="candle.formulation">
+        <field name="title">Cèdre – V1 (10%)</field>
+        <field name="product_id" search="[('product_tmpl_id','=',ref('product_cedre_template'))]"/>
+        <field name="fragrance">Cèdre Atlas</field><field name="fragrance_pct">10</field>
+        <field name="notes">Données fictives, créées uniquement pour la démonstration.</field>
+    </record>
+    <record id="cedre_v2" model="candle.formulation">
+        <field name="title">Cèdre – V2 (8%)</field>
+        <field name="product_id" search="[('product_tmpl_id','=',ref('product_cedre_template'))]"/>
+        <field name="fragrance">Cèdre Atlas</field><field name="fragrance_pct">8</field>
+        <field name="notes">Données fictives, créées uniquement pour la démonstration.</field>
+    </record>
+    <function model="candle.formulation" name="action_start" eval="[[ref('vanille_v1')]]"/>
+    <function model="candle.formulation" name="action_start" eval="[[ref('vanille_v2')]]"/>
+    <function model="candle.formulation" name="action_start" eval="[[ref('cedre_v1')]]"/>
+    <record id="trial_1" model="candle.trial">
+        <field name="formulation_id" ref="vanille_v1"/><field name="date">2026-12-15</field>
+        <field name="room_volume">30</field><field name="ventilation">medium</field>
+        <field name="intensity">8</field><field name="persistence">8</field><field name="uniformity">9</field>
+        <field name="notes">Mesures simulées pour illustrer le workflow.</field>
+    </record>
+    <function model="candle.trial" name="action_done" eval="[[ref('trial_1')]]"/>
+    <record id="trial_2" model="candle.trial">
+        <field name="formulation_id" ref="vanille_v1"/><field name="date">2026-12-16</field>
+        <field name="room_volume">50</field><field name="ventilation">high</field>
+        <field name="intensity">8</field><field name="persistence">7</field><field name="uniformity">8</field>
+        <field name="notes">Mesures simulées pour illustrer le workflow.</field>
+    </record>
+    <function model="candle.trial" name="action_done" eval="[[ref('trial_2')]]"/>
+    <record id="trial_3" model="candle.trial">
+        <field name="formulation_id" ref="vanille_v2"/><field name="date">2026-12-15</field>
+        <field name="room_volume">30</field><field name="ventilation">medium</field>
+        <field name="intensity">6</field><field name="persistence">6</field><field name="uniformity">7</field>
+        <field name="notes">Mesures simulées pour illustrer le workflow.</field>
+    </record>
+    <function model="candle.trial" name="action_done" eval="[[ref('trial_3')]]"/>
+    <record id="trial_4" model="candle.trial">
+        <field name="formulation_id" ref="vanille_v2"/><field name="date">2026-12-16</field>
+        <field name="room_volume">50</field><field name="ventilation">high</field>
+        <field name="intensity">5</field><field name="persistence">5</field><field name="uniformity">6</field>
+        <field name="notes">Mesures simulées pour illustrer le workflow.</field>
+    </record>
+    <function model="candle.trial" name="action_done" eval="[[ref('trial_4')]]"/>
+    <record id="trial_5" model="candle.trial">
+        <field name="formulation_id" ref="cedre_v1"/><field name="date">2026-12-15</field>
+        <field name="room_volume">30</field><field name="ventilation">medium</field>
+        <field name="intensity">9</field><field name="persistence">8</field><field name="uniformity">8</field>
+        <field name="notes">Mesures simulées pour illustrer le workflow.</field>
+    </record>
+    <function model="candle.trial" name="action_done" eval="[[ref('trial_5')]]"/>
+    <record id="trial_6" model="candle.trial">
+        <field name="formulation_id" ref="cedre_v1"/><field name="date">2026-12-16</field>
+        <field name="room_volume">50</field><field name="ventilation">high</field>
+        <field name="intensity">8</field><field name="persistence">8</field><field name="uniformity">7</field>
+        <field name="notes">Mesures simulées pour illustrer le workflow.</field>
+    </record>
+    <function model="candle.trial" name="action_done" eval="[[ref('trial_6')]]"/>
+    <record id="trial_7" model="candle.trial">
+        <field name="formulation_id" ref="cedre_v1"/><field name="date">2026-12-17</field>
+        <field name="room_volume">20</field><field name="ventilation">low</field>
+        <field name="intensity">9</field><field name="persistence">9</field><field name="uniformity">8</field>
+        <field name="notes">Mesures simulées pour illustrer le workflow.</field>
+    </record>
+    <function model="candle.trial" name="action_done" eval="[[ref('trial_7')]]"/>
+    <function model="candle.formulation" name="action_validate" eval="[[ref('vanille_v1')]]"/>
+    <function model="candle.formulation" name="action_reject" eval="[[ref('vanille_v2')]]"/>
+</odoo>

@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_candle_formulation_user,Formulations technicien,model_candle_formulation,group_candle_user,1,1,1,0
+access_candle_trial_user,Essais technicien,model_candle_trial,group_candle_user,1,1,1,0
+access_candle_formulation_manager,Formulations responsable,model_candle_formulation,group_candle_manager,1,1,1,1
+access_candle_trial_manager,Essais responsable,model_candle_trial,group_candle_manager,1,1,1,1

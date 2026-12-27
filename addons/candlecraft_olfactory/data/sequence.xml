@@ -1,0 +1,10 @@
+<odoo noupdate="1">
+    <record id="sequence_formulation" model="ir.sequence">
+        <field name="name">CandleCraft formulation</field><field name="code">candle.formulation</field>
+        <field name="prefix">CC-F-</field><field name="padding">4</field><field name="company_id" eval="False"/>
+    </record>
+    <record id="sequence_trial" model="ir.sequence">
+        <field name="name">CandleCraft essai</field><field name="code">candle.trial</field>
+        <field name="prefix">CC-E-</field><field name="padding">4</field><field name="company_id" eval="False"/>
+    </record>
+</odoo>

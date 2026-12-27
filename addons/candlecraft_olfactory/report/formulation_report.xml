@@ -1,0 +1,36 @@
+<odoo>
+    <record id="action_report_formulation" model="ir.actions.report">
+        <field name="name">Fiche de qualification olfactive</field><field name="model">candle.formulation</field>
+        <field name="report_type">qweb-pdf</field><field name="report_name">candlecraft_olfactory.report_formulation</field>
+        <field name="report_file">candlecraft_olfactory.report_formulation</field>
+        <field name="binding_model_id" ref="model_candle_formulation"/><field name="binding_type">report</field>
+    </record>
+    <template id="report_formulation">
+        <t t-call="web.html_container"><t t-foreach="docs" t-as="o">
+            <t t-call="web.external_layout"><div class="page">
+                <h2 style="color:#9C632B">CandleCraft | Fiche de qualification</h2>
+                <h3><span t-field="o.name"/> — <span t-field="o.title"/></h3>
+                <div class="row"><div class="col-6">
+                    <p><strong>Article : </strong><span t-field="o.product_id"/></p>
+                    <p><strong>Parfum : </strong><span t-field="o.fragrance"/></p>
+                    <p><strong>Cire : </strong><span t-field="o.wax"/></p>
+                    <p><strong>Concentration : </strong><span t-field="o.fragrance_pct"/> %</p>
+                    <p><strong>Masse parfum/cire : </strong><span t-field="o.fragrance_mass"/> g / <span t-field="o.wax_mass"/> g</p>
+                </div><div class="col-6">
+                    <p><strong>État : </strong><span t-field="o.state"/></p>
+                    <p><strong>Essais terminés : </strong><span t-field="o.completed_count"/></p>
+                    <p><strong>Score moyen : </strong><span t-field="o.average_score"/> / 100</p>
+                    <p><strong>Score minimal : </strong><span t-field="o.minimum_score"/> / 100</p>
+                    <p><strong>Seuil : </strong><span t-field="o.threshold"/> / 100</p>
+                </div></div>
+                <h4>Résultats des essais</h4>
+                <table class="table table-sm"><thead><tr><th>Référence</th><th>Date</th><th>Volume (m³)</th><th>Ventilation</th><th>Durée (min)</th><th>Score /100</th><th>État</th></tr></thead>
+                    <tbody><tr t-foreach="o.trial_ids" t-as="e"><td><span t-field="e.name"/></td><td><span t-field="e.date"/></td><td><span t-field="e.room_volume"/></td><td><span t-field="e.ventilation"/></td><td><span t-field="e.duration"/></td><td><span t-field="e.score"/></td><td><span t-field="e.state"/></td></tr></tbody>
+                </table>
+                <p t-if="o.validated_by"><strong>Validation : </strong><span t-field="o.validated_by"/> — <span t-field="o.validated_on"/></p>
+                <p t-if="o.notes"><strong>Observations : </strong><span t-field="o.notes"/></p>
+                <p class="text-muted">Indice sensoriel interne ; ce rapport ne constitue pas une certification de sécurité.</p>
+            </div></t>
+        </t></t>
+    </template>
+</odoo>

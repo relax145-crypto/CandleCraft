@@ -1,0 +1,86 @@
+<odoo>
+    <record id="formulation_list" model="ir.ui.view">
+        <field name="name">candle.formulation.list</field><field name="model">candle.formulation</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'validated'" decoration-danger="state == 'rejected'">
+                <field name="name"/><field name="title"/><field name="product_id"/><field name="fragrance"/>
+                <field name="fragrance_pct"/><field name="completed_count"/><field name="average_score"/>
+                <field name="eligible"/><field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="formulation_form" model="ir.ui.view">
+        <field name="name">candle.formulation.form</field><field name="model">candle.formulation</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_start" type="object" string="Lancer les essais" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_validate" type="object" string="Valider" class="oe_highlight" invisible="state != 'testing'" groups="candlecraft_olfactory.group_candle_manager"/>
+                    <button name="action_reject" type="object" string="Rejeter" invisible="state != 'testing'" groups="candlecraft_olfactory.group_candle_manager"/>
+                    <button name="action_new_production" type="object" string="Préparer une fabrication" class="oe_highlight" invisible="state != 'validated'" groups="candlecraft_olfactory.group_candle_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,testing,validated,rejected"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><label for="title"/><h1><field name="title" readonly="state != 'draft'"/></h1><field name="name"/></div>
+                    <group>
+                        <group string="Composition">
+                            <field name="product_id" readonly="state != 'draft'"/>
+                            <field name="fragrance" readonly="state != 'draft'"/>
+                            <field name="wax" readonly="state != 'draft'"/>
+                            <field name="total_mass" readonly="state != 'draft'"/>
+                            <field name="fragrance_pct" readonly="state != 'draft'"/>
+                            <field name="fragrance_mass" readonly="1"/><field name="wax_mass" readonly="1"/>
+                            <field name="company_id" groups="base.group_multi_company" readonly="state != 'draft'"/>
+                        </group>
+                        <group string="Qualification">
+                            <field name="threshold" readonly="state != 'draft'"/>
+                            <field name="completed_count"/><field name="average_score"/><field name="minimum_score"/>
+                            <field name="eligible" widget="boolean_toggle" readonly="1"/>
+                            <field name="validated_by" invisible="state != 'validated'"/>
+                            <field name="validated_on" invisible="state != 'validated'"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Essais de diffusion">
+                            <div class="text-muted">Ajoutez un essai via le menu Essais ou depuis cette liste. Deux essais terminés au minimum ; chaque score ≥ 60 et moyenne ≥ seuil.</div>
+                            <field name="trial_ids" context="{'default_formulation_id': id}" readonly="state != 'testing'">
+                                <list><field name="name"/><field name="date"/><field name="room_volume"/><field name="ventilation"/><field name="duration"/><field name="score"/><field name="state" widget="badge"/></list>
+                            </field>
+                        </page>
+                        <page string="Observations"><field name="notes" readonly="state != 'draft'"/></page>
+                        <page string="Fabrication" groups="candlecraft_olfactory.group_candle_manager">
+                            <field name="production_ids" readonly="1"><list><field name="name"/><field name="product_qty"/><field name="state"/></list></field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="formulation_search" model="ir.ui.view">
+        <field name="name">candle.formulation.search</field><field name="model">candle.formulation</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/><field name="title"/><field name="product_id"/><field name="fragrance"/>
+                <filter name="testing" string="En essais" domain="[('state','=','testing')]"/>
+                <filter name="validated" string="Validées" domain="[('state','=','validated')]"/>
+                <filter name="eligible" string="Qualifiables" domain="[('eligible','=',True),('state','=','testing')]"/>
+                <group expand="0" string="Regrouper"><filter name="group_state" string="État" context="{'group_by':'state'}"/><filter name="group_product" string="Article" context="{'group_by':'product_id'}"/></group>
+            </search>
+        </field>
+    </record>
+    <record id="action_formulations" model="ir.actions.act_window">
+        <field name="name">Formulations</field><field name="res_model">candle.formulation</field>
+        <field name="view_mode">list,form</field><field name="search_view_id" ref="formulation_search"/>
+    </record>
+    <record id="mrp_production_form_inherit" model="ir.ui.view">
+        <field name="name">mrp.production.form.candlecraft</field><field name="model">mrp.production</field>
+        <field name="inherit_id" ref="mrp.mrp_production_form_view"/>
+        <field name="arch" type="xml">
+            <field name="product_id" position="after">
+                <field name="candle_formulation_id" groups="candlecraft_olfactory.group_candle_manager"
+                       domain="[('product_id','=',product_id),('state','=','validated'),('company_id','=',company_id)]"
+                       readonly="state != 'draft'" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+</odoo>

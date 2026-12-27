@@ -1,0 +1,6 @@
+<odoo>
+    <menuitem id="menu_candlecraft" name="CandleCraft" sequence="35" groups="candlecraft_olfactory.group_candle_user" web_icon="candlecraft_olfactory,static/description/icon.png"/>
+    <menuitem id="menu_formulations" name="Formulations" parent="menu_candlecraft" action="action_formulations" sequence="10"/>
+    <menuitem id="menu_trials" name="Essais de diffusion" parent="menu_candlecraft" action="action_trials" sequence="20"/>
+    <menuitem id="menu_analysis" name="Analyse comparative" parent="menu_candlecraft" action="action_analysis" sequence="30"/>
+</odoo>

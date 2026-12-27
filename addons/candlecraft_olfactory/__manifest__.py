@@ -1,0 +1,21 @@
+{
+    'name': 'CandleCraft – Laboratoire olfactif',
+    'version': '18.0.1.0.0',
+    'summary': 'Formulations, essais de diffusion et qualification avant fabrication',
+    'category': 'Manufacturing/Manufacturing',
+    'author': 'Yahia Ikhlef, Taha Echadli, Hicham Maasri, Ilias Amargui',
+    'license': 'LGPL-3',
+    'depends': ['base', 'product', 'stock', 'mrp'],
+    'data': [
+        'security/groups.xml',
+        'security/ir.model.access.csv',
+        'data/sequence.xml',
+        'views/formulation_views.xml',
+        'views/trial_views.xml',
+        'report/formulation_report.xml',
+        'views/menus.xml',
+    ],
+    'demo': ['demo/demo.xml'],
+    'application': True,
+    'installable': True,
+}
